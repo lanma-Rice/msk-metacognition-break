@@ -1,23 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Lato:wght@400;700;900&family=Karla:wght@500;700;800&display=swap');
+
 :root {
   color-scheme: light;
-  --navy-950: #121a2d;
-  --navy-900: #1c263d;
-  --navy-850: #222e48;
-  --navy-800: #2b3650;
-  --navy-700: #3c4968;
-  --cream: #fff9e9;
-  --paper: #fffdf6;
-  --ink: #172033;
-  --muted: #677089;
-  --line: #d8deea;
-  --gold: #eeb14e;
-  --purple: #a875ad;
-  --teal: #55aa9d;
-  --blue: #5e86ca;
-  --green: #387f69;
-  --red: #a33c45;
-  --shadow: 0 12px 30px rgba(12, 20, 38, 0.12);
-  --radius: 18px;
+
+  /* ============ WAYFINDER TOKENS (mapped onto original variable names) ============ */
+  /* Dark shell tones — built from Rice blue instead of the old plain navy,
+     so the app frame reads as "Wayfinder clinical," matching the gradient-clinical hero. */
+  --navy-950: #0a1a33;
+  --navy-900: #10254a;
+  --navy-850: #152c56;
+  --navy-800: #1b3562;
+  --navy-700: #2c4a80;
+
+  --cream: #fff8ef;    /* Wayfinder --surface-2 */
+  --paper: #ffffff;    /* Wayfinder --surface */
+  --ink: #13133e;      /* Wayfinder --ink */
+  --muted: #5b5d6b;    /* Wayfinder --muted */
+  --line: #e0e2e6;     /* Wayfinder --border */
+
+  /* Wayfinder accent palette. Where a color sits *behind white/light text*,
+     a darkened -fill variant is used instead of the raw brand hue, since
+     --primary/--accent alone don't clear 4.5:1 for body-size text. */
+  --gold: #ff8753;          /* Wayfinder --accent (decorative fills/borders) */
+  --gold-text: #b8501e;     /* Wayfinder --accent-fill (accent used as text) */
+  --purple: #b72567;        /* Wayfinder --accent-warm (already text-safe, ~6:1 on white) */
+  --teal: #00cca0;          /* Wayfinder --primary (decorative fills/borders) */
+  --teal-text: #007a60;     /* Wayfinder --primary-fill (primary used as text) */
+  --blue: #026aa1;          /* Wayfinder --secondary (already text-safe) */
+  --green: #2f7d3f;         /* Wayfinder's "Biology" tag green, reused for correct/success */
+  --red: #a33c45;           /* kept distinct from --purple so "error" never reads as "foundational accent" */
+
+  /* Badge fills for white text at large-badge size (≥19px bold clears the 3:1
+     large-text minimum). Raw --gold/--teal don't clear even that reduced bar,
+     so badges use these slightly darkened, same-hue variants instead — same
+     approach the Wayfinder guide uses for its own num-badge/process-badge. */
+  --gold-badge: #d87246;
+  --teal-badge: #009f7c;
+  --card-border-w: 4px;
+
+  --shadow: 0 10px 26px rgba(4, 15, 35, 0.35);
+  --radius: 18px; /* Wayfinder --radius-md */
+  --radius-sm: 14px;
+
+  --font-display: 'Karla', sans-serif;
+  --display-weight: 800;
+  --font-body: 'Lato', sans-serif;
+  --font-accent: 'Cormorant Garamond', serif;
+
+  --gradient-cta: linear-gradient(135deg, #0a509e 0%, #02718a 52%, #03725c 100%);
+  --gradient-clinical: linear-gradient(135deg, #00205b 0%, #0a3d73 50%, #0a1a33 100%);
+  --gradient-main: linear-gradient(135deg, #0a509e 0%, #00c1de 52%, #00cca0 100%);
 }
 
 * { box-sizing: border-box; }
@@ -29,8 +61,9 @@ body {
   min-width: 320px;
   background: #f4f6fa;
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 button, input, textarea, select { font: inherit; }
@@ -47,8 +80,20 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   color: var(--ink);
   border-radius: 8px;
   box-shadow: var(--shadow);
+  font-weight: 700;
 }
 .skip-link:focus { top: 16px; }
+
+/* Global focus ring — Wayfinder's double-ring so at least one ring clears
+   3:1 against any background (dark shell, white card, or gradient banner). */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--navy-950);
+  border-radius: 4px;
+}
 
 .page-shell {
   width: min(1180px, calc(100% - 24px));
@@ -71,25 +116,33 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 }
 .site-header h1 {
   margin: 2px 0 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.01em;
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   line-height: 1.1;
 }
 .eyebrow {
   margin: 0;
   color: #bfc8db;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 #app {
   min-height: 760px;
   padding: clamp(24px, 5vw, 56px);
+  /* gradient-main is the vivid, brand-forward gradient — but per the style
+     guide it's meant as a decorative fill, not something text sits directly
+     on. Since this whole area is full of body text (not a single hero
+     column), the scrim here is a flat, uniform dark wash rather than the
+     hero's left-to-right fade, so contrast holds no matter where text lands. */
   background:
     radial-gradient(circle at 86% 88%, rgba(255,255,255,0.035) 0, rgba(255,255,255,0.035) 12%, transparent 12.5%),
-    linear-gradient(145deg, var(--navy-900), #202c46);
+    linear-gradient(rgba(6, 16, 36, 0.58), rgba(6, 16, 36, 0.58)),
+    var(--gradient-main);
   color: white;
 }
 
@@ -107,6 +160,7 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   background: transparent;
   border-radius: 999px;
   padding: 9px 14px;
+  font-weight: 700;
 }
 .quiet-button:hover, .quiet-button:focus-visible { background: rgba(255,255,255,0.08); }
 .icon-button { width: 40px; height: 40px; padding: 0; font-size: 1.5rem; }
@@ -124,7 +178,9 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .hero h2, .section-title {
   margin: 0 0 12px;
   color: var(--cream);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.01em;
   font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.12;
 }
@@ -136,21 +192,22 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .mode-card, .light-card, .result-card, .review-card {
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--paper);
   color: var(--ink);
   box-shadow: var(--shadow);
 }
 .mode-card {
   padding: 26px;
-  border-top: 6px solid var(--gold);
+  border: var(--card-border-w) solid var(--gold);
 }
-.mode-card:nth-child(2) { border-top-color: var(--teal); }
+.mode-card:nth-child(2) { border-color: var(--teal); }
 .mode-card h3, .light-card h3, .result-card h3, .review-card h3 {
   margin: 0 0 8px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
 }
-.mode-card p { color: #50596f; }
+.mode-card p { color: var(--muted); }
 
 .primary-button, .secondary-button, .danger-button, .text-button {
   border-radius: 999px;
@@ -158,19 +215,26 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   padding: 11px 18px;
   font-weight: 750;
   min-height: 44px;
+  font-family: var(--font-body);
 }
+/* On the dark app shell, primary CTAs follow Wayfinder's hero-button convention
+   (solid light fill + ink text) rather than the gradient-cta button, since
+   gradient-cta is tuned for use on white surfaces, not stacked on another gradient. */
 .primary-button { background: var(--cream); color: var(--navy-950); }
-.primary-button:hover, .primary-button:focus-visible { background: white; }
-.secondary-button { background: transparent; color: white; border: 1px solid #7382a3; }
+.primary-button:hover, .primary-button:focus-visible { background: white; color: var(--navy-950); }
+.secondary-button { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.7); }
 .secondary-button:hover, .secondary-button:focus-visible { background: rgba(255,255,255,0.08); }
-.danger-button { background: #f5dde0; color: #7b2530; }
-.text-button { background: transparent; color: #b9c8e8; text-decoration: underline; }
+.danger-button { background: #fdeef5; color: var(--purple); }
+.text-button { background: transparent; color: #9fd6e8; text-decoration: underline; }
 .card-button { background: var(--navy-900); color: white; }
+/* Explicit hover so a dark-blue button always darkens further, never turns
+   solid white with white text still on top of it (the "disappearing button" bug). */
+.card-button:hover, .card-button:focus-visible { background: var(--navy-700); color: white; }
 .primary-button, .secondary-button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .form-card .secondary-button, .recommendation-banner .secondary-button, .mode-card .secondary-button { color: var(--ink); border-color: #8793aa; }
 .form-card .secondary-button:hover, .form-card .secondary-button:focus-visible, .recommendation-banner .secondary-button:hover, .recommendation-banner .secondary-button:focus-visible { background: #eef2f8; }
-.form-card .text-button, .recommendation-banner .text-button { color: #315b91; }
-.form-card .text-button:hover, .form-card .text-button:focus-visible, .recommendation-banner .text-button:hover, .recommendation-banner .text-button:focus-visible { color: #173e73; }
+.form-card .text-button, .recommendation-banner .text-button { color: var(--blue); }
+.form-card .text-button:hover, .form-card .text-button:focus-visible, .recommendation-banner .text-button:hover, .recommendation-banner .text-button:focus-visible { color: #014e79; }
 
 .button-row {
   display: flex;
@@ -224,14 +288,19 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 }
 .notice strong { color: white; }
 .feedback-box {
-  background: #eef6f3;
-  border-left: 5px solid var(--teal);
+  background: #eafbf3;
+  border: var(--card-border-w) solid var(--teal);
   color: var(--ink);
 }
-.feedback-box.warning { background: #fff7e8; border-left-color: var(--gold); }
-.feedback-box.error { background: #fff0f1; border-left-color: var(--red); }
+.feedback-box.warning { background: #fff2ea; border-color: var(--gold); }
+.feedback-box.error { background: #fff0f1; border-color: var(--red); }
 .code-box { background: #f1f4fa; color: var(--ink); text-align: center; }
-.code-box code { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.08em; }
+.code-box code {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
 
 .word-bank {
   min-height: 120px;
@@ -242,11 +311,12 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 }
 .word-bank-title {
   margin: 0 0 12px;
-  color: #aeb9d1;
+  color: white;
   text-align: center;
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
+  font-weight: 700;
 }
 .card-list {
   display: flex;
@@ -262,7 +332,7 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   border-radius: 8px;
   padding: 10px 16px;
   background: var(--cream);
-  color: #1e283d;
+  color: var(--ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-weight: 750;
   box-shadow: 0 5px 0 rgba(0,0,0,0.18);
@@ -274,11 +344,11 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   height: 7px;
   top: -2px;
   left: 14px;
-  background: #e1ddcf;
+  background: #f0dfc4;
   border-radius: 0 0 3px 3px;
 }
 .term-card:hover { transform: translateY(-1px); }
-.term-card.selected { border-color: var(--blue); outline: 3px solid rgba(94,134,202,0.35); }
+.term-card.selected { border-color: var(--blue); outline: 3px solid rgba(2,106,161,0.35); }
 .term-card:focus-visible { outline: 4px solid rgba(255,255,255,0.78); outline-offset: 3px; }
 
 .sort-grid {
@@ -288,15 +358,14 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 }
 .sort-column {
   min-height: 220px;
-  border: 1px solid #43506d;
-  border-top: 6px solid var(--gold);
+  border: var(--card-border-w) solid var(--gold);
   border-radius: 16px;
   padding: 16px;
   background: rgba(255,255,255,0.055);
   color: white;
 }
-.sort-column[data-category="heard"] { border-top-color: var(--purple); }
-.sort-column[data-category="unknown"] { border-top-color: var(--teal); }
+.sort-column[data-category="heard"] { border-color: var(--purple); }
+.sort-column[data-category="unknown"] { border-color: var(--teal); }
 .sort-column.drag-over { background: rgba(255,255,255,0.13); }
 .sort-heading {
   display: flex;
@@ -305,22 +374,24 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   gap: 12px;
   margin-bottom: 8px;
 }
-.sort-heading h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; }
+.sort-heading h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); }
 .count-badge {
-  min-width: 25px;
-  height: 25px;
+  min-width: 34px;
+  height: 34px;
   display: inline-grid;
   place-items: center;
   border-radius: 999px;
-  background: var(--gold);
-  color: var(--navy-950);
-  font-size: 0.78rem;
+  background: var(--gold-badge);
+  color: white;
+  font-size: 20px; /* WCAG large-text threshold (≥19px bold), so the 3:1 fill contrast applies and white text is safe on every badge color */
   font-weight: 800;
+  font-family: var(--font-display);
+  padding: 0 4px;
 }
 .sort-column[data-category="heard"] .count-badge { background: var(--purple); color: white; }
-.sort-column[data-category="unknown"] .count-badge { background: var(--teal); color: var(--navy-950); }
-.sort-description { min-height: 58px; color: #bdc7da; font-size: 0.88rem; }
-.drop-prompt { padding: 26px 4px; color: #8e9ab3; text-align: center; font-style: italic; }
+.sort-column[data-category="unknown"] .count-badge { background: var(--teal-badge); color: white; }
+.sort-description { min-height: 58px; color: rgba(255,255,255,0.88); font-size: 0.88rem; }
+.drop-prompt { padding: 26px 4px; color: rgba(255,255,255,0.8); text-align: center; font-style: italic; }
 .place-button {
   width: 100%;
   margin-top: 10px;
@@ -345,8 +416,14 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   color: var(--ink);
   text-align: center;
 }
-.stat-number { display: block; font-size: 2.25rem; font-weight: 850; line-height: 1; }
-.stat-label { display: block; color: #596177; margin-top: 8px; }
+.stat-number {
+  display: block;
+  font-size: 2.25rem;
+  font-weight: 850;
+  line-height: 1;
+  font-family: var(--font-display);
+}
+.stat-label { display: block; color: var(--muted); margin-top: 8px; }
 
 .movement-list { display: grid; gap: 10px; margin-top: 20px; }
 .movement-item {
@@ -366,15 +443,15 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   max-width: 860px;
   margin: 0 auto;
   padding: clamp(20px, 4vw, 34px);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--paper);
   color: var(--ink);
   box-shadow: var(--shadow);
 }
-.form-card h3 { margin-top: 0; font-family: Georgia, "Times New Roman", serif; }
+.form-card h3 { margin-top: 0; font-family: var(--font-display); font-weight: var(--display-weight); }
 .field { margin: 20px 0; }
 .field > label, .field legend { display: block; margin-bottom: 8px; font-weight: 800; }
-.help-text { color: #657086; font-size: 0.9rem; }
+.help-text { color: var(--muted); font-size: 0.9rem; }
 textarea, select, input[type="text"] {
   width: 100%;
   border: 1px solid #adb7c9;
@@ -382,8 +459,9 @@ textarea, select, input[type="text"] {
   padding: 12px;
   background: white;
   color: var(--ink);
+  font-family: var(--font-body);
 }
-textarea:focus, select:focus, input[type="text"]:focus { outline: 3px solid rgba(94,134,202,0.3); border-color: var(--blue); }
+textarea:focus, select:focus, input[type="text"]:focus { outline: 3px solid rgba(2,106,161,0.3); border-color: var(--blue); }
 fieldset { border: 0; padding: 0; margin: 0; }
 
 .option-grid { display: grid; gap: 10px; }
@@ -399,7 +477,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 }
 .option-card:hover { border-color: #8798b8; }
 .option-card input { margin-top: 4px; flex: 0 0 auto; }
-.option-card.correct { border-color: var(--green); background: #edf7f3; }
+.option-card.correct { border-color: var(--green); background: #eafbf3; }
 .option-card.incorrect { border-color: var(--red); background: #fff0f1; }
 
 .soap-item {
@@ -410,39 +488,47 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .soap-statement { margin: 0 0 12px; font-weight: 700; }
 .inline-options { display: flex; flex-wrap: wrap; gap: 10px 18px; }
 .inline-options label { display: inline-flex; gap: 7px; align-items: center; }
-.item-feedback { margin: 10px 0 0; font-size: 0.92rem; }
+.item-feedback { margin: 10px 0 0; font-size: 0.92rem; font-weight: 700; }
 .item-feedback.correct { color: var(--green); }
 .item-feedback.incorrect { color: var(--red); }
 
 .summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .light-card { padding: 20px; }
-.light-card p { margin-bottom: 0; color: #536077; }
+.light-card p { margin-bottom: 0; color: var(--muted); }
 
 .recommendation-banner {
-  border-radius: 20px;
+  border-radius: var(--radius);
   padding: clamp(22px, 4vw, 36px);
   background: var(--paper);
   color: var(--ink);
-  border-top: 8px solid var(--teal);
+  border: var(--card-border-w) solid var(--teal);
   box-shadow: var(--shadow);
 }
-.recommendation-banner[data-path="vocabulary"] { border-top-color: var(--gold); }
-.recommendation-banner[data-path="soap"] { border-top-color: var(--purple); }
-.recommendation-banner[data-path="mixed"] { border-top-color: var(--blue); }
-.recommendation-banner[data-path="pronunciation"] { border-top-color: var(--teal); }
-.recommendation-banner h2 { margin: 0 0 10px; font-family: Georgia, "Times New Roman", serif; }
-.recommendation-kicker { margin: 0 0 5px; color: #596177; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; font-weight: 800; }
+.recommendation-banner[data-path="vocabulary"] { border-color: var(--gold); }
+.recommendation-banner[data-path="soap"] { border-color: var(--purple); }
+.recommendation-banner[data-path="mixed"] { border-color: var(--blue); }
+.recommendation-banner[data-path="pronunciation"] { border-color: var(--teal); }
+.recommendation-banner h2 { margin: 0 0 10px; font-family: var(--font-display); font-weight: var(--display-weight); }
+.recommendation-kicker { margin: 0 0 5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; font-weight: 800; }
 .plan-box {
   margin-top: 22px;
   padding: 18px;
   border-radius: 14px;
-  background: #eff3f9;
+  background: #eaf7ff;
 }
-.plan-box p { margin: 0; }
+/* Echoes Wayfinder's callout-box: italic serif for the one line meant to
+   land as the takeaway, rather than another paragraph of body copy. */
+.plan-box p {
+  margin: 0;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
 .evidence-list { padding-left: 1.25rem; }
 
 .review-section { margin-top: 34px; }
-.review-section h2 { color: var(--cream); font-family: Georgia, "Times New Roman", serif; }
+.review-section h2 { color: var(--cream); font-family: var(--font-display); font-weight: var(--display-weight); }
 .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .review-card { padding: 20px; }
 .review-card .term-large { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.25rem; font-weight: 850; }
@@ -450,14 +536,14 @@ fieldset { border: 0; padding: 0; margin: 0; }
   display: inline-block;
   border-radius: 999px;
   padding: 4px 9px;
-  background: #e8edf6;
-  color: #45536e;
+  background: #eaf7fd;
+  color: var(--blue);
   font-size: 0.78rem;
   font-weight: 800;
 }
 .review-detail { margin-top: 12px; }
-.review-detail summary { cursor: pointer; color: #294f86; font-weight: 800; }
-.review-detail p { color: #4f5a70; }
+.review-detail summary { cursor: pointer; color: var(--blue); font-weight: 800; }
+.review-detail p { color: var(--muted); }
 
 .future-terms {
   display: flex;
@@ -479,13 +565,13 @@ fieldset { border: 0; padding: 0; margin: 0; }
 dialog {
   width: min(620px, calc(100% - 28px));
   border: 0;
-  border-radius: 18px;
+  border-radius: var(--radius-sm);
   padding: 24px;
   box-shadow: var(--shadow);
 }
 dialog::backdrop { background: rgba(8,14,26,0.68); }
 .dialog-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.dialog-heading h2 { margin-top: 4px; }
+.dialog-heading h2 { margin-top: 4px; font-family: var(--font-display); font-weight: var(--display-weight); }
 dialog .icon-button { color: var(--ink); border-color: #aeb7c7; }
 
 .sr-only {
@@ -519,4 +605,160 @@ dialog .icon-button { color: var(--ink); border-color: #aeb7c7; }
 
 @media (prefers-reduced-motion: no-preference) {
   .term-card, button { transition: transform 120ms ease, background 120ms ease, border-color 120ms ease; }
+}
+
+/* ============ FINAL METACOGNITION BREAK EXTENSIONS ============ */
+.grade-grid,
+.evidence-grid,
+.transfer-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grade-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  background: #f8fafc;
+}
+.grade-card h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  color: var(--ink);
+}
+.grade-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.grade-input-wrap input[type="number"] {
+  width: 130px;
+  border: 1px solid #adb7c9;
+  border-radius: 10px;
+  padding: 12px;
+  background: white;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+.grade-input-wrap input[type="number"]:focus {
+  outline: 3px solid rgba(2,106,161,0.3);
+  border-color: var(--blue);
+}
+.grade-symbol { font-weight: 800; color: var(--muted); }
+
+.metric-strip {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 20px 0;
+}
+.metric {
+  border-radius: 14px;
+  padding: 18px;
+  background: white;
+  color: var(--ink);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.metric strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+.metric span { display: block; margin-top: 6px; color: var(--muted); }
+
+.timeline-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  background: white;
+  color: var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.timeline-table th,
+.timeline-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.timeline-table th {
+  background: #eef3f9;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+}
+.timeline-table tr:last-child td { border-bottom: 0; }
+.movement-up { color: var(--green); font-weight: 800; }
+.movement-down { color: var(--red); font-weight: 800; }
+.movement-same { color: var(--muted); font-weight: 700; }
+
+.term-focus-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.term-focus-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: white;
+}
+.term-focus-card input { margin-top: 4px; }
+.term-focus-card strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.score-band {
+  display: inline-block;
+  margin-left: 8px;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.score-band.strong { background: #eafbf3; color: var(--green); }
+.score-band.developing { background: #fff2ea; color: var(--gold-text); }
+.score-band.review { background: #fff0f1; color: var(--red); }
+
+.reflection-prompt {
+  border-left: 4px solid var(--teal);
+  padding: 12px 14px;
+  background: #f5fbfa;
+  border-radius: 0 10px 10px 0;
+  margin: 14px 0;
+}
+
+.recommendation-banner[data-path="correction"] { border-color: var(--purple); }
+.recommendation-banner[data-path="transfer"] { border-color: var(--teal); }
+.recommendation-banner[data-path="assessmentplan"] { border-color: var(--gold); }
+
+.review-checklist {
+  margin: 12px 0 0;
+  padding-left: 1.25rem;
+}
+.review-checklist li { margin: 7px 0; }
+
+.final-note {
+  margin-top: 24px;
+  border-radius: 14px;
+  padding: 18px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: #e1e6f0;
+}
+
+@media (max-width: 800px) {
+  .grade-grid, .evidence-grid, .transfer-grid, .metric-strip, .term-focus-grid {
+    grid-template-columns: 1fr;
+  }
+  .timeline-wrap { overflow-x: auto; }
+  .timeline-table { min-width: 640px; }
 }

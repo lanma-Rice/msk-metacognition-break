@@ -9,7 +9,8 @@
 
   const STORAGE = {
     baseline: "mskVocabularyBaselineV1",
-    midpoint: "mskMetacognitionMidpointV1"
+    midpoint: "mskMetacognitionMidpointV1",
+    final: "mskMetacognitionFinalV1"
   };
 
   const params = new URLSearchParams(window.location.search);
@@ -44,6 +45,10 @@
   route();
 
   function route() {
+    if (mode === "final") {
+      window.location.replace("final.html");
+      return;
+    }
     if (mode === "baseline") {
       title.textContent = "Vocabulary Check: What Do You Already Know?";
       modeLabel.textContent = "Before the Lectures";
@@ -72,10 +77,11 @@
     document.getElementById("privacy-button").addEventListener("click", () => dialog.showModal());
     document.getElementById("close-privacy").addEventListener("click", () => dialog.close());
     document.getElementById("reset-storage").addEventListener("click", () => {
-      const confirmed = window.confirm("Erase the saved beginning sort and midpoint activity data from this browser?");
+      const confirmed = window.confirm("Erase the saved beginning sort, midpoint activity, and final reflection data from this browser?");
       if (!confirmed) return;
       localStorage.removeItem(STORAGE.baseline);
       localStorage.removeItem(STORAGE.midpoint);
+      localStorage.removeItem(STORAGE.final);
       dialog.close();
       announce("Saved activity data erased.");
       window.location.reload();
@@ -88,8 +94,8 @@
     app.innerHTML = `
       <section class="activity-panel">
         <div class="hero">
-          <h2>One package, two course checkpoints</h2>
-          <p>Use the first link before the lectures and the second after Word Parts, Subjective Terms, and Objective Terms.</p>
+          <h2>One package, three course checkpoints</h2>
+          <p>Use the first link before the lectures, the second after Objective Terms, and the final reflection after all five lectures and both graded assignments.</p>
         </div>
         <div class="mode-grid">
           <article class="mode-card">
@@ -102,9 +108,14 @@
             <p>Learners re-sort the five terms introduced so far, check their SOAP thinking, reflect on useful strategies, and receive a rule-based recommendation.</p>
             <a class="primary-button card-button" href="?mode=break">Preview the midpoint activity</a>
           </article>
+          <article class="mode-card">
+            <h3>3. Final Metacognition Break</h3>
+            <p>Learners re-sort all nine terms, enter the two graded-assignment percentages, reflect on what helped, and receive a rule-based transfer recommendation.</p>
+            <a class="primary-button card-button" href="?mode=final">Preview the final reflection</a>
+          </article>
         </div>
         <div class="notice">
-          <strong>Canvas setup:</strong> Embed <code>?mode=baseline</code> on the beginning page and <code>?mode=break</code> on the midpoint page. Both activities must use this same GitHub Pages site so the saved baseline can be found.
+          <strong>Canvas setup:</strong> Embed <code>?mode=baseline</code> on the beginning page, <code>?mode=break</code> at the midpoint, and <code>?mode=final</code> after the graded assignments. Keep all three on this same GitHub Pages site so browser-saved comparisons can be used.
         </div>
       </section>`;
   }

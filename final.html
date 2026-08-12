@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An ungraded adaptive end-of-module metacognition reflection for musculoskeletal medical terminology.">
+  <title>Musculoskeletal Final Metacognition Break</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to activity</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Musculoskeletal Medical Terminology</p>
+        <h1>Re-sort, Reflect, Transfer</h1>
+      </div>
+      <button class="quiet-button" id="privacy-button" type="button">Privacy &amp; saved progress</button>
+    </header>
+
+    <main id="app" tabindex="-1" aria-live="polite"></main>
+
+    <footer class="site-footer">
+      <p>Ungraded reflection. Grades and responses entered here stay in this browser and are not sent to Canvas, GitHub, or an instructor.</p>
+    </footer>
+  </div>
+
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="dialog-content">
+      <div class="dialog-heading">
+        <h2 id="privacy-title">Privacy and saved progress</h2>
+        <button class="icon-button" id="close-privacy" type="button" aria-label="Close privacy information">×</button>
+      </div>
+      <p>This is a static GitHub Pages activity. It does not use AI, an account login, a database, analytics, or Canvas grade passback.</p>
+      <p>The grades you type and your reflection responses are used only to create your on-screen recommendation. They are saved in this browser so you can resume if the page reloads. They are not submitted to Canvas or an instructor.</p>
+      <p>If you are on a shared computer, erase the saved reflection data when you finish.</p>
+      <button class="danger-button" id="reset-final" type="button">Erase this final reflection data</button>
+    </div>
+  </dialog>
+
+  <div id="live-region" class="sr-only" aria-live="assertive"></div>
+  <script src="data.js"></script>
+  <script src="final.js"></script>
+</body>
+</html>
